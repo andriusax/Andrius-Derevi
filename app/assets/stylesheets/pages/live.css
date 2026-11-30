@@ -1,8 +1,21 @@
+.page-head-plain {
+  border-bottom: none;
+  padding-bottom: 0;
+}
 .live-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--rule-strong);
 }
+.year-divider {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  padding: 14px 4px 10px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.year-divider:not(:first-child) { margin-top: 10px; }
 .live-row, a.live-row {
   display: grid;
   grid-template-columns: 120px 1fr 1fr 100px 120px;

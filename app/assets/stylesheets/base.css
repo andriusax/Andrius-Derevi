@@ -70,8 +70,12 @@ html, body {
   line-height: 1.5;
   /* Makes fonts render on Mac/iOS screens */
   -webkit-font-smoothing: antialiased;
+}
 
-  /* prevents horizontal scrolling */
+/* prevents horizontal scrolling. Set only on html (not body too) —
+   setting it on both makes body its own non-scrolling scroll container,
+   which breaks position: sticky on the sidebar */
+html {
   overflow-x: hidden;
 }
 

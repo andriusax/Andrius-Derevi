@@ -1,10 +1,6 @@
 @media (max-width: 800px) {
   .app { grid-template-columns: 1fr; }
 
-  .nav-toggle .fa-xmark { display: none; }
-  .nav-toggle.is-open .fa-bars { display: none; }
-  .nav-toggle.is-open .fa-xmark { display: block; }
-
   .nav-toggle {
     display: flex;
     align-items: center;
@@ -21,6 +17,26 @@
     font-size: 14px;
     cursor: pointer;
     transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-toggle i {
+    position: absolute;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .nav-toggle .fa-bars {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  .nav-toggle .fa-xmark {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+  .nav-toggle.is-open .fa-bars {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+  .nav-toggle.is-open .fa-xmark {
+    opacity: 1;
+    transform: rotate(0deg);
   }
   .nav-toggle:hover {
     color: var(--ink-dim);

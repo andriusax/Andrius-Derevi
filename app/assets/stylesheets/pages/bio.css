@@ -3,6 +3,25 @@
   grid-template-columns: 1fr 1fr;
   gap: 40px 48px;
 }
+
+@keyframes bio-fade-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bio-portrait,
+.bio-body {
+  animation: bio-fade-in 0.9s ease both;
+}
+.bio-body { animation-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-portrait,
+  .bio-body {
+    animation: none;
+  }
+}
+
 .bio-portrait {
   aspect-ratio: 3/4;
   background: var(--bg-panel);
