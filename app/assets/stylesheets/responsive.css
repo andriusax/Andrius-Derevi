@@ -63,9 +63,9 @@
     transition: transform 0.25s ease;
     border-right: none;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
-    padding: 100px 0 32px 0;
+    padding: 96px 0 32px 0;
     overflow-y: auto;
   }
 
