@@ -134,8 +134,8 @@
 
   .bio-grid { grid-template-columns: 1fr; }
   .disc-grid, .store-grid { grid-template-columns: repeat(2, 1fr); }
-  .lessons-tiers { grid-template-columns: 1fr; }
-  .lessons-masterclass { grid-template-columns: 1fr; }
+  .lessons-grid { grid-template-columns: 1fr; }
+  .lessons-photo { order: -1; max-width: 280px; justify-self: center; margin: 0 auto; }
   .live-row, a.live-row {
     grid-template-columns: 70px 1fr auto;
     grid-template-rows: auto auto;
