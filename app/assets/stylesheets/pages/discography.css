@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px 24px;
+  view-transition-name: discography-grid;
 }
 .disc-item { display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
 .disc-cover {
@@ -35,6 +36,60 @@
   text-transform: uppercase;
   display: flex;
   justify-content: space-between;
+}
+
+.view-toggle { display: flex; gap: 8px; }
+.view-toggle-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.view-toggle-btn:hover { color: var(--ember-bright); border-color: var(--ember); }
+.view-toggle-btn.active { color: var(--ember-bright); border-color: var(--ember); background: var(--bg-panel); }
+.view-toggle-btn svg { width: 14px; height: 14px; }
+
+.disc-grid.is-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.disc-grid.is-list .disc-item {
+  display: grid;
+  grid-template-columns: 56px 1fr 90px 70px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.disc-grid.is-list .disc-item:hover .disc-cover { transform: none; }
+.disc-grid.is-list .disc-cover { grid-column: 1; grid-row: 1; width: 56px; aspect-ratio: 1; }
+.disc-grid.is-list .disc-title { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 15px; }
+.disc-grid.is-list .disc-meta-bottom {
+  grid-column: 3;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.disc-grid.is-list .disc-meta-top {
+  grid-column: 4;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.disc-grid.is-list .disc-num { display: none; }
+
+::view-transition-old(discography-grid),
+::view-transition-new(discography-grid) {
+  animation-duration: 0.35s;
 }
 
 .fill-ember { background: linear-gradient(135deg, #2a0f06, #7a1f13 60%, #c2410c); }
