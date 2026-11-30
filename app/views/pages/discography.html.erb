@@ -30,7 +30,8 @@
 
   <div class="disc-grid" data-view-toggle-target="grid">
     <% @releases.each_with_index do |r, i| %>
-      <div class="disc-item">
+      <% item_tag = r.listen_url.present? ? "a" : "div" %>
+      <%= content_tag item_tag, class: "disc-item", **(r.listen_url.present? ? { href: r.listen_url, target: "_blank", rel: "noopener" } : {}) do %>
         <div class="disc-cover">
           <% if r.cover_image.attached? %>
             <%= image_tag r.cover_image, alt: r.title %>
@@ -52,9 +53,11 @@
         </div>
         <div class="disc-meta disc-meta-bottom">
           <span class="disc-format"><%= r.format %></span>
-          <a class="disc-listen" href="<%= r.listen_url %>" target="_blank" rel="noopener" style="color: var(--ember-bright);">Listen ↗</a>
+          <% if r.listen_url.present? %>
+            <span class="disc-listen" style="color: var(--ember-bright);">Listen ↗</span>
+          <% end %>
         </div>
-      </div>
+      <% end %>
     <% end %>
   </div>
 </div>
