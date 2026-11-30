@@ -65,7 +65,8 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 100px 0 0 0;
+    padding: 100px 0 32px 0;
+    overflow-y: auto;
   }
 
   .sidebar.is-open {
@@ -92,6 +93,7 @@
 
   .sidebar .nav {
     align-items: center;
+    flex: none;
   }
 
   .sidebar .nav a {
@@ -110,18 +112,10 @@
     background: none;
   }
 
-  .sidebar .sidebar-meta {
-    position: absolute;
-    bottom: 32px;
-    left: 0;
-    right: 0;
-    align-items: center;
-    border-top: none;
-    padding-top: 0;
-  }
-
   .sidebar .socials {
     justify-content: center;
+    margin-top: 20px;
+    flex-shrink: 0;
   }
 
   .main {
