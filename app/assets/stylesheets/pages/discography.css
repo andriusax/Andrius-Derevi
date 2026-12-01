@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px 24px;
-  view-transition-name: discography-grid;
 }
 .disc-item { display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
 .disc-cover {
@@ -87,9 +86,16 @@
 }
 .disc-grid.is-list .disc-num { display: none; }
 
-::view-transition-old(discography-grid),
-::view-transition-new(discography-grid) {
-  animation-duration: 0.35s;
+/* Each disc-item and its cover get their own view-transition-name (set inline,
+   per release id), so switching between grid/list morphs every card/row
+   individually into its new position and size, instead of one flat crossfade. */
+::view-transition-group(*) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.5s;
 }
 
 .fill-ember { background: linear-gradient(135deg, #2a0f06, #7a1f13 60%, #c2410c); }

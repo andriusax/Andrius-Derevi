@@ -31,8 +31,10 @@
   <div class="disc-grid" data-view-toggle-target="grid">
     <% @releases.each_with_index do |r, i| %>
       <% item_tag = r.listen_url.present? ? "a" : "div" %>
-      <%= content_tag item_tag, class: "disc-item", **(r.listen_url.present? ? { href: r.listen_url, target: "_blank", rel: "noopener" } : {}) do %>
-        <div class="disc-cover">
+      <%= content_tag item_tag, class: "disc-item",
+            style: "view-transition-name: disc-item-#{r.id}",
+            **(r.listen_url.present? ? { href: r.listen_url, target: "_blank", rel: "noopener" } : {}) do %>
+        <div class="disc-cover" style="view-transition-name: disc-cover-<%= r.id %>">
           <% if r.cover_image.attached? %>
             <%= image_tag r.cover_image, alt: r.title %>
           <% elsif r.image.present? %>
