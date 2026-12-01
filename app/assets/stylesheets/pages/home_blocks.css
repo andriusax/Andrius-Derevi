@@ -6,6 +6,10 @@
   align-items: center;
 }
 
+.home-block:first-child {
+  border-top: none;
+}
+
 /* ── image position ── */
 .home-block--left  { grid-template-columns: auto minmax(0, 540px); }
 .home-block--right { grid-template-columns: minmax(0, 540px) auto; }
