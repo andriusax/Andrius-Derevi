@@ -351,3 +351,19 @@ ActiveAdmin.setup do |config|
   #
   # config.use_webpacker = true
 end
+
+# Browsers increasingly prefetch links in the background (e.g. Chrome/Brave's
+# "preload pages" feature) using a generic `Accept: */*` header instead of
+# `text/html`. ActiveAdmin's `restrict_format_access!` treats that as a
+# non-HTML request and raises AccessDenied, which bounces back to the
+# dashboard — which immediately redirects to Shows — creating a redirect
+# loop and a stray "You are not authorized to perform this action." flash.
+# Treat an ambiguous/wildcard Accept header as HTML so index/show pages
+# render normally instead of looping.
+Rails.application.config.to_prepare do
+  ActiveAdmin::ResourceController.class_eval do
+    prepend_before_action(only: [:index, :show]) do
+      request.format = :html if request.format == Mime::ALL
+    end
+  end
+end
