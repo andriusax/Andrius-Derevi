@@ -35,6 +35,19 @@
   border: 1px solid var(--rule-strong);
 }
 
+/* "PARTLY PASSING CLOUDS" source image has a black letterboxing bar baked
+   into its top edge; crop it out instead of showing the stray black line. */
+.home-block[data-block-id="100"] .home-block-image {
+  aspect-ratio: 3024 / 1897;
+  overflow: hidden;
+}
+.home-block[data-block-id="100"] .home-block-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
 /* ── text ── */
 .home-block-text {
   display: flex;
