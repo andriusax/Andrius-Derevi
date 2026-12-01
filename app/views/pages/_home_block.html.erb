@@ -6,7 +6,7 @@
   block.image_position == "right" ? "grid-template-columns: 1fr #{block.image_width}%;" : "grid-template-columns: #{block.image_width}% 1fr;"
 end %>
 
-<div class="home-block home-block--<%= block.image_size %> home-block--<%= block.image_position %>" data-block-id="<%= block.id %>" <%= "style=\"#{container_style}\"".html_safe if container_style %>>
+<div class="home-block home-block--<%= block.image_size %> home-block--<%= block.image_position %>" <%= "style=\"#{container_style}\"".html_safe if container_style %>>
 
   <% if has_text && show_text_first %>
     <div class="home-block-text">
