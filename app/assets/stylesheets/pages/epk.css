@@ -62,7 +62,6 @@ body.epk-standalone {
   transition: background 0.15s;
 }
 .epk-btn:hover { background: var(--ember-bright); }
-.epk-btn-primary { margin-top: 0; }
 
 /* Sections */
 .epk-section {
@@ -188,5 +187,4 @@ body.epk-standalone {
   .epk-section { break-inside: avoid; }
   .epk-hero, .epk-photo { break-inside: avoid; }
   .epk-section-video { display: none !important; }
-  .epk-btn-primary { display: none !important; }
 }
