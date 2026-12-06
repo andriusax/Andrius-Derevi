@@ -102,10 +102,17 @@ body.epk-standalone {
   border: 1px solid var(--rule-strong);
   background: var(--bg-panel);
 }
+.epk-photo > a {
+  display: block;
+}
 .epk-photo img {
   width: 100%;
   aspect-ratio: 3/4;
   object-fit: cover;
+  transition: opacity 0.15s;
+}
+.epk-photo > a:hover img {
+  opacity: 0.85;
 }
 .epk-photo-dl {
   display: block;

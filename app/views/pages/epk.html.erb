@@ -47,11 +47,11 @@
     <div class="epk-h2 mono">Photos</div>
     <div class="epk-photo-grid">
       <div class="epk-photo">
-        <%= image_tag "/epk/andrius-dark-web.jpg", alt: "Andrius Dereviancenko" %>
+        <%= link_to image_tag("/epk/andrius-dark-web.jpg", alt: "Andrius Dereviancenko"), "/epk/andrius-dark.png", download: "" %>
         <%= link_to "Download ↓", "/epk/andrius-dark.png", class: "epk-photo-dl", download: "" %>
       </div>
       <div class="epk-photo">
-        <%= image_tag "/epk/andrius-bright-web.jpg", alt: "Andrius Dereviancenko" %>
+        <%= link_to image_tag("/epk/andrius-bright-web.jpg", alt: "Andrius Dereviancenko"), "/epk/andrius-bright.png", download: "" %>
         <%= link_to "Download ↓", "/epk/andrius-bright.png", class: "epk-photo-dl", download: "" %>
       </div>
     </div>
@@ -60,6 +60,7 @@
   <div class="epk-section">
     <div class="epk-h2 mono">Downloads</div>
     <div class="epk-download-list">
+      <%= link_to "EPK (PDF) ↓", "/epk/andrius-dereviancenko-epk.pdf", class: "epk-btn", download: "Andrius Dereviancenko EPK.pdf" %>
       <%= link_to "Full bio (PDF) ↓", "/epk/full-bio.pdf", class: "epk-btn", download: "" %>
       <%= link_to "Technical rider (PDF) ↓", "/epk/technical-rider.pdf", class: "epk-btn", download: "" %>
     </div>
