@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   get "videos",      to: "pages#videos"
   get "lessons",     to: "pages#lessons"
   get "store",       to: "pages#store"
+  get "epk",         to: "pages#epk"
   get  "contact",    to: "pages#contact"
   post "contact",    to: "pages#contact_submit"
 end

@@ -1,0 +1,80 @@
+<% content_for :title, "EPK — Andrius Dereviancenko" %>
+<% content_for :description, "Electronic press kit for Andrius Dereviancenko — solo saxophone and live electronics." %>
+<% content_for :og_image, "#{request.base_url}/epk/hero.png" %>
+
+<div class="page epk-page">
+  <div class="page-head">
+    <h1>EPK</h1>
+    <div class="meta">Solo — Saxophone &amp; Live Electronics</div>
+  </div>
+
+  <div class="epk-hero">
+    <%= image_tag "/epk/hero.png", alt: "Andrius Dereviancenko" %>
+  </div>
+
+  <div class="epk-lede-row">
+    <p class="lede">
+      Andrius Dereviancenko is an Amsterdam-based saxophonist and composer. In this
+      solo set he plays saxophone through Max/MSP, shaping slow, composed, ambient
+      music that sits close to new age. It’s made as a counterweight to the speed
+      of city life, and the audience is invited to lie down, close their eyes and
+      let time slow down for a while.
+    </p>
+    <p>
+      He studied jazz saxophone and live electronics at the Conservatorium van
+      Amsterdam. He leads 12 Tribes of Mars (debut vinyl album Hidden Sun,
+      Dubophonic Records) and co-runs the electro-acoustic duo Foon (cassette EP
+      Everything Is, Relativistic Records). He has played Bimhuis and North Sea
+      Jazz and won the Leiden Jazz Award.
+    </p>
+    <%= link_to "Download EPK (PDF) ↓", "/epk/andrius-dereviancenko-epk.pdf", class: "epk-btn epk-btn-primary", download: "Andrius Dereviancenko EPK.pdf" %>
+  </div>
+
+  <div class="epk-section epk-section-video">
+    <div class="epk-h2 mono">Watch</div>
+    <div class="epk-video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/wSCDqRg4Wck"
+        title="Andrius Dereviancenko — solo"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <div class="epk-section">
+    <div class="epk-h2 mono">Photos</div>
+    <div class="epk-photo-grid">
+      <div class="epk-photo">
+        <%= image_tag "/epk/andrius-dark.png", alt: "Andrius Dereviancenko" %>
+        <%= link_to "Download ↓", "/epk/andrius-dark.png", class: "epk-photo-dl", download: "" %>
+      </div>
+      <div class="epk-photo">
+        <%= image_tag "/epk/andrius-bright.png", alt: "Andrius Dereviancenko" %>
+        <%= link_to "Download ↓", "/epk/andrius-bright.png", class: "epk-photo-dl", download: "" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="epk-section">
+    <div class="epk-h2 mono">Downloads</div>
+    <div class="epk-download-list">
+      <%= link_to "Full bio (PDF) ↓", "/epk/full-bio.pdf", class: "epk-btn", download: "" %>
+      <%= link_to "Technical rider (PDF) ↓", "/epk/technical-rider.pdf", class: "epk-btn", download: "" %>
+    </div>
+  </div>
+
+  <div class="epk-section epk-contact">
+    <div class="epk-h2 mono">Contact</div>
+    <div class="epk-contact-row">
+      <%= link_to "a.dereviancenko@gmail.com", "mailto:a.dereviancenko@gmail.com" %>
+      <%= link_to "+31 6 28 71 68 01", "tel:+31628716801" %>
+    </div>
+  </div>
+
+  <div class="epk-links-row">
+    <%= link_to "Instagram ↗", "https://www.instagram.com/derevi89/", target: "_blank", rel: "noopener" %>
+    <%= link_to "www.andriusderevi.com ↗", "https://www.andriusderevi.com", target: "_blank", rel: "noopener" %>
+  </div>
+</div>

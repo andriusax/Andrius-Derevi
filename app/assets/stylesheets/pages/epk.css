@@ -1,0 +1,185 @@
+body.epk-standalone {
+  display: flex;
+  justify-content: center;
+}
+
+.epk-page {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Hero */
+.epk-hero {
+  width: 100%;
+  aspect-ratio: 3/2;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-panel);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.epk-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Short bio + primary download */
+.epk-lede-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.epk-lede-row .lede {
+  font-family: var(--f-display);
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.epk-lede-row p:not(.lede) {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
+/* Buttons */
+.epk-btn {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 14px 20px;
+  margin-top: 8px;
+  background: var(--ember);
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.epk-btn:hover { background: var(--ember-bright); }
+.epk-btn-primary { margin-top: 0; }
+
+/* Sections */
+.epk-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.epk-h2 {
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* Video */
+.epk-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: #000;
+}
+.epk-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Photos */
+.epk-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.epk-photo {
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-panel);
+}
+.epk-photo img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.epk-photo-dl {
+  display: block;
+  padding: 10px 14px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-top: 1px solid var(--rule);
+  transition: color 0.15s;
+}
+.epk-photo-dl:hover { color: var(--ember-bright); }
+
+/* Downloads */
+.epk-download-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.epk-download-list .epk-btn { margin-top: 0; }
+
+/* Contact */
+.epk-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-family: var(--f-display);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.epk-contact-row a:hover { color: var(--ember-bright); }
+
+/* Bottom links (Instagram, website) */
+.epk-links-row {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.epk-links-row a:hover { color: var(--ember-bright); }
+
+@media (max-width: 720px) {
+  .epk-photo-grid { grid-template-columns: 1fr; }
+  .epk-contact-row { flex-direction: column; gap: 8px; }
+}
+
+/* Print / PDF export — this page has no sidebar, just trim spacing
+   and keep sections from splitting mid-block.
+   @page { margin: 0 } removes Chrome's default white print margin so the
+   background can bleed to the physical page edge; -webkit-print-color-adjust
+   is needed because browsers otherwise skip background colors when printing
+   to save ink. Content gets its own padding below to compensate for the
+   margin that used to provide that spacing. */
+@page {
+  margin: 0;
+}
+@media print {
+  html, body.epk-standalone {
+    background: var(--bg) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.epk-standalone { display: block; }
+  .epk-page { padding: 48px 40px; }
+  .epk-section { break-inside: avoid; }
+  .epk-hero, .epk-photo { break-inside: avoid; }
+  .epk-section-video { display: none !important; }
+  .epk-btn-primary { display: none !important; }
+}
