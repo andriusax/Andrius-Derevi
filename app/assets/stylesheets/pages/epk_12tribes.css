@@ -18,7 +18,7 @@
 .epk-page-mars .epk-contact-row a:hover,
 .epk-page-mars .epk-photo-dl:hover,
 .epk-page-mars .epk-links-row a:hover,
-.epk-page-mars .epk-band-member a:hover,
+.epk-page-mars .epk-band-line a:hover,
 .epk-page-mars .epk-quote a:hover {
   color: var(--mars-sun-bright);
 }
@@ -70,26 +70,21 @@
   margin-top: 0;
 }
 
-/* Band */
-.epk-page-mars .epk-band-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 24px;
+/* Band — all members on one flowing line, not a table of rows */
+.epk-page-mars .epk-band-line {
+  font-size: 15px;
+  line-height: 2;
 }
-.epk-page-mars .epk-band-member {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 14px;
+.epk-page-mars .epk-band-entry {
+  white-space: nowrap;
 }
 .epk-page-mars .epk-band-role {
   color: var(--ink-faint);
-  white-space: nowrap;
+  margin-left: 4px;
 }
-.epk-page-mars .epk-band-member a {
-  white-space: nowrap;
+.epk-page-mars .epk-band-sep {
+  color: var(--rule-strong);
+  margin: 0 8px;
 }
 
 /* Watch — stacked list of video embeds */
@@ -141,9 +136,6 @@
 }
 
 @media (max-width: 720px) {
-  .epk-page-mars .epk-band-grid {
-    grid-template-columns: 1fr;
-  }
   .epk-page-mars .epk-release {
     flex-direction: column;
   }
