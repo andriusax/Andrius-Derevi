@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   get "lessons",     to: "pages#lessons"
   get "store",       to: "pages#store"
   get "epk",         to: "pages#epk"
+  get "epk/12tribesofmars", to: "pages#epk_12tribes"
   get  "contact",    to: "pages#contact"
   post "contact",    to: "pages#contact_submit"
 end

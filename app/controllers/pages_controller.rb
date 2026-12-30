@@ -1,5 +1,5 @@
 class PagesController < ApplicationController
-  layout "epk", only: :epk
+  layout "epk", only: [:epk, :epk_12tribes]
 
   def home
     @carousel_images = CarouselImage.active
@@ -8,6 +8,7 @@ class PagesController < ApplicationController
   def bio; end
   def lessons; end
   def epk; end
+  def epk_12tribes; end
   def contact; end
 
   def contact_submit

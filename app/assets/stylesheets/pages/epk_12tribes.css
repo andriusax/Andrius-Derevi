@@ -1,0 +1,150 @@
+/* =========================================================
+   12 Tribes of Mars EPK — scoped overrides on top of pages/epk.css
+   Everything here is namespaced under .epk-page-mars so the Solo
+   EPK page (pages/epk.css, plain .epk-page) is untouched.
+   ========================================================= */
+
+.epk-page-mars {
+  --mars-sun: #ff6a2b;
+  --mars-sun-bright: #ffa23f;
+}
+
+.epk-page-mars .epk-btn {
+  background: var(--mars-sun);
+}
+.epk-page-mars .epk-btn:hover {
+  background: var(--mars-sun-bright);
+}
+.epk-page-mars .epk-contact-row a:hover,
+.epk-page-mars .epk-photo-dl:hover,
+.epk-page-mars .epk-links-row a:hover,
+.epk-page-mars .epk-band-member a:hover,
+.epk-page-mars .epk-quote a:hover {
+  color: var(--mars-sun-bright);
+}
+
+/* Outline button variant (used next to the primary Listen button) */
+.epk-page-mars .epk-btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+}
+.epk-page-mars .epk-btn-outline:hover {
+  background: transparent;
+  color: var(--mars-sun-bright);
+  border-color: var(--mars-sun-bright);
+}
+
+/* Release card */
+.epk-page-mars .epk-release {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.epk-page-mars .epk-release-cover {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border: 1px solid var(--rule-strong);
+  flex-shrink: 0;
+}
+.epk-page-mars .epk-release-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.epk-page-mars .epk-release-title {
+  font-family: var(--f-display);
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.epk-page-mars .epk-release-meta {
+  margin-bottom: 4px;
+}
+.epk-page-mars .epk-release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.epk-page-mars .epk-release-links .epk-btn {
+  margin-top: 0;
+}
+
+/* Band */
+.epk-page-mars .epk-band-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.epk-page-mars .epk-band-member {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.epk-page-mars .epk-band-role {
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* Press quotes */
+.epk-page-mars .epk-quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.epk-page-mars .epk-quote {
+  border-left: 2px solid var(--mars-sun);
+  padding-left: 14px;
+}
+.epk-page-mars .epk-quote p {
+  font-size: 14px;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 4px;
+  text-wrap: pretty;
+}
+.epk-page-mars .epk-quote a {
+  display: inline-block;
+  color: var(--ink-faint);
+}
+
+/* Photo credit line */
+.epk-page-mars .epk-photo-credit {
+  margin: -8px 0 16px;
+  color: var(--ink-faint);
+}
+
+/* Photos — mixed landscape/portrait shots, so let each image keep its
+   natural aspect ratio instead of the Solo page's fixed 3/4 crop box. */
+.epk-page-mars .epk-photo-grid-mars {
+  align-items: start;
+}
+.epk-page-mars .epk-photo-grid-mars img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: initial;
+}
+
+@media (max-width: 720px) {
+  .epk-page-mars .epk-band-grid {
+    grid-template-columns: 1fr;
+  }
+  .epk-page-mars .epk-release {
+    flex-direction: column;
+  }
+  .epk-page-mars .epk-release-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+  }
+}
+
+@media print {
+  .epk-page-mars .epk-section-video {
+    display: none !important;
+  }
+}
