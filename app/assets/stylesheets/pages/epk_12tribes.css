@@ -18,7 +18,7 @@
 .epk-page-mars .epk-contact-row a:hover,
 .epk-page-mars .epk-photo-dl:hover,
 .epk-page-mars .epk-links-row a:hover,
-.epk-page-mars .epk-band-line a:hover,
+.epk-page-mars .epk-band-list a:hover,
 .epk-page-mars .epk-quote a:hover {
   color: var(--mars-sun-bright);
 }
@@ -71,20 +71,13 @@
 }
 
 /* Band — all members on one flowing line, not a table of rows */
-.epk-page-mars .epk-band-line {
+.epk-page-mars .epk-band-list p {
   font-size: 15px;
-  line-height: 2;
-}
-.epk-page-mars .epk-band-entry {
   white-space: nowrap;
+  margin-bottom: 10px;
 }
-.epk-page-mars .epk-band-role {
-  color: var(--ink-faint);
-  margin-left: 4px;
-}
-.epk-page-mars .epk-band-sep {
-  color: var(--rule-strong);
-  margin: 0 8px;
+.epk-page-mars .epk-band-list p:last-child {
+  margin-bottom: 0;
 }
 
 /* Watch — stacked list of video embeds */
