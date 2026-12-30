@@ -88,6 +88,16 @@
   color: var(--ink-faint);
   white-space: nowrap;
 }
+.epk-page-mars .epk-band-member a {
+  white-space: nowrap;
+}
+
+/* Watch — stacked list of video embeds */
+.epk-page-mars .epk-video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
 /* Press quotes */
 .epk-page-mars .epk-quotes {
@@ -107,7 +117,8 @@
   margin-bottom: 4px;
   text-wrap: pretty;
 }
-.epk-page-mars .epk-quote a {
+.epk-page-mars .epk-quote a,
+.epk-page-mars .epk-quote-source {
   display: inline-block;
   color: var(--ink-faint);
 }
