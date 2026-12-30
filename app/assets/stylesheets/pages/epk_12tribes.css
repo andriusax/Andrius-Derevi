@@ -73,7 +73,7 @@
 /* Band */
 .epk-page-mars .epk-band-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 10px 24px;
 }
 .epk-page-mars .epk-band-member {
@@ -141,9 +141,6 @@
 }
 
 @media (max-width: 720px) {
-  .epk-page-mars .epk-band-grid {
-    grid-template-columns: 1fr;
-  }
   .epk-page-mars .epk-release {
     flex-direction: column;
   }
